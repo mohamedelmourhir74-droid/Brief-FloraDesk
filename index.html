@@ -147,7 +147,7 @@
                 </div>
             </div>
 
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4" id="card-container">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-1" id="card-container">
 
                 <!-- <div class="col">
                     <div class="card h-100">
@@ -178,9 +178,9 @@
     </div>
 
 
-<!-- Nom, Catégorie, Exposition, Quantité, Prix unitaire -->
 
-    <div class="modal fade" id="nouvellePlanteModal" tabindex="-1" aria-labelledby="nouvelleActiviteModal"
+
+    <div class="modal fade" id="nouvellePlanteModal" tabindex="-1" aria-labelledby="nouvellePlanteModal"
         aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -217,6 +217,37 @@
         </div>
     </div>
 
+
+
+
+
+    <div class="modal fade" id="modificationModal" tabindex="-1" aria-labelledby="modificationModal" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modificationModal">Modifier une plante</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex flex-column align-middle ">
+                    <form name="modificationform">
+
+                        <label for="categorie">Catégorie de plante</label>
+                        <input type="text" name="categorie" class="form-control" id="categorie" required>
+                        <label for="quantite">La Quantité</label>
+                        <input type="text" name="quantite" class="form-control" id="quantite" required>
+                        <label for="prix-unitaire">Le Prix unitaire</label>
+                        <input type="text" name="prix-unitaire" class="form-control" id="prixunitaire" required>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                            <button type="submit" class="btn btn-success" id="confirmer-participant">Confirmer</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
 
 
 

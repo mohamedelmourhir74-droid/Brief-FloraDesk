@@ -49,7 +49,7 @@ function tableauDeBord(data) {
     const valeurTotal = document.getElementById("valeur-totale")
     const total = data.reduce((acc, plant) => acc + (plant.quantity * plant.price), 0)
     valeurTotal.innerText = `${total} DH`
-    
+
 }
 
 
@@ -59,19 +59,20 @@ function tableauDeBord(data) {
 const cardContainer = document.getElementById("card-container")
 
 function createCard(plants) {
-    
+
     cardContainer.innerHTML = ""
 
     plants.forEach(element => {
         let col = document.createElement("div")
-        col.setAttribute("class", "col")
+        col.setAttribute("class", "col-12 col-sm-6 col-lg-3 h-100")
 
         let card = document.createElement("div")
         card.setAttribute("class", "card h-100")
 
         let photo = document.createElement("img")
         photo.setAttribute("src", `${element.image}`)
-        photo.setAttribute("class", "card-img")
+        photo.setAttribute("class", "card-img w-100")
+        photo.setAttribute("style", "height: 200px; object-fit: cover")
 
         let cardBody = document.createElement("div")
         cardBody.setAttribute("class", "card-body")
@@ -127,7 +128,7 @@ function createCard(plants) {
         let price = document.createElement("p")
         price.setAttribute("class", "card-subtitle")
         price.setAttribute("id", "price")
-        price.innerText = `price : ${element.price}`;
+        price.innerText = `price : ${element.price} DH`;
 
         cardBody.appendChild(price)
 
@@ -136,16 +137,20 @@ function createCard(plants) {
         cardAction.setAttribute("class", "d-flex justify-content-between")
 
         let modifBtn = document.createElement("a")
-        modifBtn.setAttribute("class", "btn btn-primary")
+        modifBtn.setAttribute("class", "modifier btn btn-primary")
         modifBtn.setAttribute("type", "button")
+        modifBtn.setAttribute("id", `${element.id}`)
+        modifBtn.setAttribute("data-bs-toggle", "modal")
+        modifBtn.setAttribute("data-bs-target", "#modificationModal")
         modifBtn.innerText = "Modifier"
 
         cardAction.appendChild(modifBtn)
 
 
         let suppBtn = document.createElement("a")
-        suppBtn.setAttribute("class", "btn btn-danger")
+        suppBtn.setAttribute("class", "supprimer btn btn-danger")
         suppBtn.setAttribute("type", "button")
+        suppBtn.setAttribute("id", `${element.id}`)
         suppBtn.innerText = "Supprimer"
 
 
@@ -160,6 +165,13 @@ function createCard(plants) {
         col.appendChild(card)
 
         cardContainer.appendChild(col)
+    })
+
+
+
+    const modifButtons = document.querySelectorAll(".modifier")
+    modifButtons.forEach(btn => {
+        btn.addEventListener("click", remplissageModifForm)
     })
 
 
@@ -181,7 +193,7 @@ formAjouter.addEventListener("submit", async (event) => {
 
 })
 
-function recuperationData () {
+function recuperationData() {
     let compteurId = 121;
     const plant = {
         id: compteurId,
@@ -191,9 +203,43 @@ function recuperationData () {
         exposition: formAjouter.exposition.value,
         watering: formAjouter.watering.value,
         quantity: formAjouter.quantite.value,
-        price: formAjouter.prixunitaire.value
+        price: formAjouter.prixunitaire.value,
+        image: "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
     }
     compteurId++
     formAjouter.reset()
     return plant
 }
+
+// ------------- modification --------------
+
+const modifForm = document.forms["modificationform"]
+
+
+async function remplissageModifForm(e) {
+    e.preventDefault()
+    let data = await loadplants()
+
+    const plantAModifier = data.find(ele => ele.id == e.target.id)
+
+
+    modifForm.categorie.value = plantAModifier.category;
+    modifForm.quantite.value = plantAModifier.quantity;
+    modifForm.prixunitaire.value = plantAModifier.price;
+
+
+    modifForm.addEventListener("submit", event => {
+        event.preventDefault()
+
+        plantAModifier.category = modifForm.categorie.value
+        plantAModifier.quantity = modifForm.quantite.value
+        plantAModifier.price = modifForm.prixunitaire.value
+        createCard(data)
+        modifForm.reset()
+
+    })
+}
+
+
+
+
