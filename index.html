@@ -54,7 +54,12 @@
         <main class="flex-grow-1 p-3 p-md-4" style="margin-left: 200px;">
 
             <div>
-                <div class="fs-1">Dashboard</div>
+
+                <div class="d-flex justify-content-between">
+                    <h1 class="fs-1">Dashboard</h1>
+                    <a href="#" class="btn" type="button" style="background-color: #20c997; height: 40px;"
+                        data-bs-toggle="modal" data-bs-target="#nouvellePlanteModal">Ajouter une Plante</a>
+                </div>
 
                 <div id="dashboard">
 
@@ -170,6 +175,46 @@
 
         </main>
 
+    </div>
+
+
+<!-- Nom, Catégorie, Exposition, Quantité, Prix unitaire -->
+
+    <div class="modal fade" id="nouvellePlanteModal" tabindex="-1" aria-labelledby="nouvelleActiviteModal"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="nouveauParticipantModal">Ajouter une activité</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex flex-column align-middle ">
+                    <form name="formDAjout">
+
+                        <label for="name">Nom de la plante</label>
+                        <input type="text" name="nom" class="form-control" id="nom" required>
+                        <label for="sc-name">Nom scientifique du plante</label>
+                        <input type="text" name="sc-name" class="form-control" id="scname" required>
+                        <label for="categorie">Catégorie de plante</label>
+                        <input type="text" name="categorie" class="form-control" id="categorie" required>
+                        <label for="exposition">Exposition de plante</label>
+                        <input type="text" name="exposition" class="form-control" id="exposition" required>
+                        <label for="watering">type d'arrosage</label>
+                        <input type="text" name="watering" class="form-control" id="watering" required>
+                        <label for="quantite"> La Quantité</label>
+                        <input type="text" name="quantite" class="form-control" id="quantite" required>
+                        <label for="prix-unitaire">Le Prix unitaire</label>
+                        <input type="text" name="prix-unitaire" class="form-control" id="prixunitaire" required>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                            <button type="submit" class="btn btn-success" id="confirmer-participant">Confirmer</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
     </div>
 
 

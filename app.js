@@ -11,6 +11,7 @@ async function loadplants() {
         createCard(plants)
         tableauDeBord(plants)
 
+        return plants
 
 
 
@@ -47,7 +48,7 @@ function tableauDeBord(data) {
 
     const valeurTotal = document.getElementById("valeur-totale")
     const total = data.reduce((acc, plant) => acc + (plant.quantity * plant.price), 0)
-    valeurTotal.innerText = total
+    valeurTotal.innerText = `${total} DH`
     
 }
 
@@ -55,8 +56,10 @@ function tableauDeBord(data) {
 
 // ------------------ Affichage -------------------------------
 
+const cardContainer = document.getElementById("card-container")
+
 function createCard(plants) {
-    const cardContainer = document.getElementById("card-container")
+    
     cardContainer.innerHTML = ""
 
     plants.forEach(element => {
@@ -163,3 +166,34 @@ function createCard(plants) {
 }
 
 
+// ---------------- L'ajout --------------------
+
+const formAjouter = document.forms["formDAjout"]
+
+formAjouter.addEventListener("submit", async (event) => {
+    event.preventDefault()
+
+    let nouveauPlant = recuperationData()
+    let data = await loadplants()
+    data.push(nouveauPlant)
+    cardContainer.innerHTML = ""
+    createCard(data)
+
+})
+
+function recuperationData () {
+    let compteurId = 121;
+    const plant = {
+        id: compteurId,
+        name: formAjouter.nom.value,
+        scientificName: formAjouter.scname.value,
+        category: formAjouter.categorie.value,
+        exposition: formAjouter.exposition.value,
+        watering: formAjouter.watering.value,
+        quantity: formAjouter.quantite.value,
+        price: formAjouter.prixunitaire.value
+    }
+    compteurId++
+    formAjouter.reset()
+    return plant
+}
