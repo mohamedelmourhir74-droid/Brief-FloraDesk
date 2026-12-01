@@ -7,15 +7,20 @@ async function loadplants() {
         }
         const data = await response.json()
         const plants = data.plants
-        console.log(plants)
+
         createCard(plants)
+        tableauDeBord(plants)
+
+
 
 
     } catch (error) {
         console.error("Erreur lors du chargement de plants.json :", error)
     }
+
 }
 loadplants()
+
 
 
 // const url = "/plants.json"
@@ -28,10 +33,27 @@ loadplants()
 
 // loadData()
 
+// ---------------- Tableau de bord & KPIs dynamiques -------------------
+
+function tableauDeBord(data) {
+    const reference = document.getElementById("nombre-reference")
+    reference.innerText = data.length
+
+
+    const unitesEnStock = document.getElementById("nombre-unites")
+    const sommeUnites = data.reduce((acc, plant) => acc + plant.quantity, 0)
+    unitesEnStock.innerText = sommeUnites
+
+
+    const valeurTotal = document.getElementById("valeur-totale")
+    const total = data.reduce((acc, plant) => acc + (plant.quantity * plant.price), 0)
+    valeurTotal.innerText = total
+    
+}
 
 
 
-
+// ------------------ Affichage -------------------------------
 
 function createCard(plants) {
     const cardContainer = document.getElementById("card-container")
@@ -141,22 +163,3 @@ function createCard(plants) {
 }
 
 
-// < div class="col" >
-//     <div class="card h-100">
-//         <img src="https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
-//             class="card-img-top" alt="...">
-//             <div class="card-body">
-//                 <h5 class="card-title" id="name">Card title</h5>
-//                 <p class="card-subtitle" id="scientificName">scientificName : Salvia rosmarinus</p>
-//                 <p class="card-subtitle" id="category">category : Aromatique</p>
-//                 <p class="card-subtitle" id="exposition">exposition : Plein soleil</p>
-//                 <p class="card-subtitle" id="watering">watering : Faible</p>
-//                 <p class="card-subtitle" id="quantity">quantity : 53</p>
-//                 <p class="card-subtitle" id="price">price : 15.5 DH</p>
-//             </div>
-//             <div class="d-flex justify-content-between">
-//                 <a href="#" class="btn btn-primary" type="button">Modifier</a>
-//                 <a href="#" class="btn btn-danger" type="button">Supprimer</a>
-//             </div>
-//     </div>
-//             </div >
