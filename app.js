@@ -117,12 +117,25 @@ function createCard(plants) {
         cardBody.appendChild(watering)
 
 
+        let div = document.createElement("div")
+        div.setAttribute("class", "d-flex justify-content-between")
+
+
         let quantity = document.createElement("p")
         quantity.setAttribute("class", "card-subtitle")
         quantity.setAttribute("id", "quantity")
         quantity.innerText = `quantity : ${element.quantity}`;
 
-        cardBody.appendChild(quantity)
+        div.appendChild(quantity)
+
+        if (Number(element.quantity) <= 5) {
+            let span = document.createElement("span")
+            span.setAttribute("class", "badge bg-danger text-light border border-light rounded ms-2")
+            span.textContent = "Stock critique"
+            div.appendChild(span)
+        }
+
+        cardBody.appendChild(div)
 
 
         let price = document.createElement("p")
@@ -174,6 +187,10 @@ function createCard(plants) {
         btn.addEventListener("click", remplissageModifForm)
     })
 
+    const suppButtons = document.querySelectorAll(".supprimer")
+    suppButtons.forEach(btn => {
+        btn.addEventListener("click", suppression)
+    })
 
 }
 
@@ -242,4 +259,26 @@ async function remplissageModifForm(e) {
 
 
 
+//------------- suppression ---------------------------
+
+async function suppression(e) {
+    const data = await loadplants()
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            const plantASupprimer = data.findIndex(ele => ele.id == e.target.id)
+            data.splice(plantASupprimer, 1)
+            createCard(data)
+        }
+    });
+
+
+}
 
