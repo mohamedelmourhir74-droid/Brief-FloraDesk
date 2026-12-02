@@ -11,6 +11,7 @@ async function loadplants() {
         createCard(plants)
         tableauDeBord(plants)
 
+
         return plants
 
 
@@ -259,7 +260,7 @@ async function remplissageModifForm(e) {
 
 
 
-//------------- suppression ---------------------------
+//----------------- suppression ---------------------------
 
 async function suppression(e) {
     const data = await loadplants()
@@ -282,3 +283,85 @@ async function suppression(e) {
 
 }
 
+
+//--------------------- recherche & filtrage & tri -------------------------------
+
+
+// Recherche
+const searche = document.getElementById("recherchePlantes")
+
+searche.addEventListener("keyup", () => {
+    rechercher()
+})
+
+
+async function rechercher() {
+    cardContainer.innerText = ""
+    const data = await loadplants()
+    const resultSearche = data.filter(ele => ele.scientificName.toLowerCase().includes(searche.value.toLowerCase()))
+    createCard(resultSearche)
+}
+
+
+// filtrage par catégorie
+const selectCategorie = document.getElementById("categorieSelect")
+
+selectCategorie.addEventListener("change", () => {
+    filtrer()
+})
+
+async function filtrer() {
+    cardContainer.innerText = ""
+    const data = await loadplants()
+    const resultFilter = data.filter(ele => ele.category == selectCategorie.value)
+
+    if (selectCategorie.value == "Tous les catégories") {
+        createCard(plants)
+    } else {
+        createCard(resultFilter)
+    }
+
+
+}
+
+// Tri
+const typeSelect = document.getElementById("typeSelect")
+
+typeSelect.addEventListener("change", () => {
+    trier()
+})
+
+async function trier() {
+    cardContainer.innerText = ""
+    const data = await loadplants()
+
+    if (typeSelect.value == "Séléctionner type de Tri") {
+        createCard(plants)
+    }
+
+    if (typeSelect.value == "A-Z") {
+        const triAZ = data.sort((a, b) => a.name.localeCompare(b.name))
+        createCard(triAZ)
+    }
+
+    if (typeSelect.value == "Z-A") {
+        const triZA = data.sort((a, b) => b.name.localeCompare(a.name))
+        createCard(triZA)
+    }
+
+    if (typeSelect.value == "prixcroissant") {
+        const prixCroissant = data.sort((a, b) => a.price - b.price)
+        createCard(prixCroissant)
+    }
+    
+    if (typeSelect.value == "prixdécroissant") {
+        const prixDecroissant = data.sort((a, b) => b.price - a.price)
+        createCard(prixDecroissant)
+    }
+    
+    if (typeSelect.value == "quantité") {
+        const quantité = data.sort((a, b) => a.quantity - b.quantity)
+        createCard(quantité)
+    }
+
+}

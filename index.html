@@ -110,38 +110,41 @@
 
             <hr>
 
+
             <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-2 g-md-4">
                 <div class="col">
-                    <label for="departmentSelect" class="form-label fw-semibold text-secondary">Thème
-                        d'activité</label>
+                    <label for="departmentSelect" class="form-label fw-semibold text-secondary">Catégorie du Plante</label>
+                    <select class="form-select py-2" id="categorieSelect">
+                        <option selected>Tous les catégories</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                </div>
+                    
+                <div class="col">
+                    <label for="departmentSelect" class="form-label fw-semibold text-secondary">Trier les Plantes</label>
                     <select class="form-select py-2" id="typeSelect">
-                        <option selected>Tous les thèmes</option>
-                        <option value="jeu">jeu</option>
-                        <option value="apprentissage">apprentissage</option>
-                        <option value="exercice">exercice</option>
+                        <option selected>Séléctionner type de Tri</option>
+                        <option value="A-Z">Par nom (A-Z)</option>
+                        <option value="Z-A">Par nom (Z-A)</option>
+                        <option value="prixcroissant">Par prix (croissant)</option>
+                        <option value="prixdécroissant">Par prix (décroissant)</option>
+                        <option value="quantité">Par Quantité</option>
                     </select>
                 </div>
 
                 <div class="col">
-                    <label for="departmentSelect" class="form-label fw-semibold text-secondary">Thème
-                        d'activité</label>
-                    <select class="form-select py-2" id="typeSelect">
-                        <option selected>Tous les thèmes</option>
-                        <option value="jeu">jeu</option>
-                        <option value="apprentissage">apprentissage</option>
-                        <option value="exercice">exercice</option>
-                    </select>
-                </div>
-
-                <div class="col">
-                    <label for="searchEmployee" class="form-label fw-semibold text-secondary">Rechercher une
-                        Activité</label>
+                    <label for="searchPlantes" class="form-label fw-semibold text-secondary">Rechercher une
+                        Plante</label>
 
                     <div class="d-flex">
                         <div class="input-group mb-3">
-                            <input type="text" class="form-control" placeholder="Recipient's username"
-                                aria-label="Recipient's username" aria-describedby="button-addon2">
-                            <button class="btn btn-outline-success" type="button" id="button-addon2">Button</button>
+                            <input type="text" class="form-control" placeholder="Nom scientifique du plante"
+                                aria-label="Nom de Plante" aria-describedby="button-addon2"  id="recherchePlantes">
+                            <button class="btn btn-outline-success" type="button">Rechercher</button>
                         </div>
                     </div>
                 </div>
