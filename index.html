@@ -64,7 +64,7 @@
                 <div id="dashboard">
 
                     <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 g-md-4">
-                        <div class="col">
+                        <div class="col-4">
                             <div class="card text-bg-light mb-3" style="max-width: 18rem;">
                                 <div class="card-body">
                                     <h5 class="card-title">Références</h5>
@@ -73,7 +73,7 @@
                             </div>
                         </div>
 
-                        <div class="col">
+                        <div class="col-4">
                             <div class="card text-bg-light mb-3" style="max-width: 18rem;">
                                 <div class="card-body">
                                     <h5 class="card-title">Les unités en stock</h5>
@@ -82,7 +82,7 @@
                             </div>
                         </div>
 
-                        <div class="col">
+                        <div class="col-4">
                             <div class="card text-bg-light mb-3" style="max-width: 18rem;">
                                 <div class="card-body">
                                     <h5 class="card-title">Valeur totale</h5>
@@ -91,16 +91,44 @@
                             </div>
                         </div>
 
-                        <div class="col">
+                        <!-- <div class="col">
                             <div class="card text-bg-light mb-3" style="max-width: 18rem;">
-                                <div class="card-body">
+                                <div class="card-body bg-success">
                                     <h5 class="card-title">Météo</h5>
-                                    <p class="card-text">Météo</p>
+                                    <div class="d-flex">
+                                        <input type="text" placeholder="Ville" id="recherchePlantes">
+                                        <a class="btn btn-primary" type="button">R</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                    </div>
+
+
+
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 g-md-4 p-0 m-0 border rounded" style="background-color: #13795b;">
+                        <div class="col-12">
+                            <h2 class="card-title">Météo</h2>
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <div class="d-flex">
+                                        <input class="w-100 border rounded" type="text" placeholder="Ville" id="rechercheMeteo">
+                                        <a class="btn btn-primary" type="button" id="btnMeteo">Rechercher</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
+                        <div>
+                            <p class="card-subtitle" id="ville"></p>
+                            <p class="card-subtitle" id="temperature"></p>
+                            <p class="card-subtitle" id="precipitation"></p>
+                            <p class="card-subtitle" id="wind"></p>
+                            <p class="card-subtitle text-warning" id="message"></p>
+                        </div>
                     </div>
+
 
 
 
@@ -113,7 +141,8 @@
 
             <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-2 g-md-4">
                 <div class="col">
-                    <label for="departmentSelect" class="form-label fw-semibold text-secondary">Catégorie du Plante</label>
+                    <label for="departmentSelect" class="form-label fw-semibold text-secondary">Catégorie du
+                        Plante</label>
                     <select class="form-select py-2" id="categorieSelect">
                         <option selected>Tous les catégories</option>
                         <option value="Aromatique">Aromatique</option>
@@ -123,9 +152,10 @@
                         <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                 </div>
-                    
+
                 <div class="col">
-                    <label for="departmentSelect" class="form-label fw-semibold text-secondary">Trier les Plantes</label>
+                    <label for="departmentSelect" class="form-label fw-semibold text-secondary">Trier les
+                        Plantes</label>
                     <select class="form-select py-2" id="typeSelect">
                         <option selected>Séléctionner type de Tri</option>
                         <option value="A-Z">Par nom (A-Z)</option>
@@ -143,7 +173,7 @@
                     <div class="d-flex">
                         <div class="input-group mb-3">
                             <input type="text" class="form-control" placeholder="Nom scientifique du plante"
-                                aria-label="Nom de Plante" aria-describedby="button-addon2"  id="recherchePlantes">
+                                aria-label="Nom de Plante" aria-describedby="button-addon2" id="recherchePlantes">
                             <button class="btn btn-outline-success" type="button">Rechercher</button>
                         </div>
                     </div>
@@ -194,20 +224,41 @@
                 <div class="modal-body d-flex flex-column align-middle ">
                     <form name="formDAjout">
 
-                        <label for="name">Nom de la plante</label>
-                        <input type="text" name="nom" class="form-control" id="nom" required>
-                        <label for="sc-name">Nom scientifique du plante</label>
-                        <input type="text" name="sc-name" class="form-control" id="scname" required>
-                        <label for="categorie">Catégorie de plante</label>
-                        <input type="text" name="categorie" class="form-control" id="categorie" required>
-                        <label for="exposition">Exposition de plante</label>
-                        <input type="text" name="exposition" class="form-control" id="exposition" required>
-                        <label for="watering">type d'arrosage</label>
-                        <input type="text" name="watering" class="form-control" id="watering" required>
-                        <label for="quantite"> La Quantité</label>
-                        <input type="text" name="quantite" class="form-control" id="quantite" required>
-                        <label for="prix-unitaire">Le Prix unitaire</label>
-                        <input type="text" name="prix-unitaire" class="form-control" id="prixunitaire" required>
+                        <div>
+                            <label for="name">Nom de la plante</label>
+                            <input type="text" name="nom" class="form-control" id="nom" required>
+                            <span id="err-nom"></span>
+                        </div>
+                        <div>
+                            <label for="sc-name">Nom scientifique du plante</label>
+                            <input type="text" name="sc-name" class="form-control" id="scname" required>
+                            <span id="err-scname"></span>
+                        </div>
+                        <div>
+                            <label for="categorie">Catégorie de plante</label>
+                            <input type="text" name="categorie" class="form-control" id="categorie" required>
+                            <span id="err-categorie"></span>
+                        </div>
+                        <div>
+                            <label for="exposition">Exposition de plante</label>
+                            <input type="text" name="exposition" class="form-control" id="exposition" required>
+                            <span id="err-exposition"></span>
+                        </div>
+                        <div>
+                            <label for="watering">type d'arrosage</label>
+                            <input type="text" name="watering" class="form-control" id="watering" required>
+                            <span id="err-watering"></span>
+                        </div>
+                        <div>
+                            <label for="quantite"> La Quantité</label>
+                            <input type="text" name="quantite" class="form-control" id="quantite" required>
+                            <span id="err-quantite"></span>
+                        </div>
+                        <div>
+                            <label for="prix-unitaire">Le Prix unitaire</label>
+                            <input type="text" name="prix-unitaire" class="form-control" id="prixunitaire" required>
+                            <span id="err-prix"></span>
+                        </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
                             <button type="submit" class="btn btn-success" id="confirmer-participant">Confirmer</button>
@@ -234,12 +285,21 @@
                 <div class="modal-body d-flex flex-column align-middle ">
                     <form name="modificationform">
 
-                        <label for="categorie">Catégorie de plante</label>
-                        <input type="text" name="categorie" class="form-control" id="categorie" required>
-                        <label for="quantite">La Quantité</label>
-                        <input type="text" name="quantite" class="form-control" id="quantite" required>
-                        <label for="prix-unitaire">Le Prix unitaire</label>
-                        <input type="text" name="prix-unitaire" class="form-control" id="prixunitaire" required>
+                        <div>
+                            <label for="categorie">Catégorie de plante</label>
+                            <input type="text" name="categorie" class="form-control" id="categorie" required>
+                            <span id="err-categoriemodif"></span>
+                        </div>
+                        <div>
+                            <label for="quantite">La Quantité</label>
+                            <input type="text" name="quantite" class="form-control" id="quantite" required>
+                            <span id="err-quantitemodif"></span>
+                        </div>
+                        <div>
+                            <label for="prix-unitaire">Le Prix unitaire</label>
+                            <input type="text" name="prix-unitaire" class="form-control" id="prixunitaire" required>
+                            <span id="err-prixmodif"></span>
+                        </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
                             <button type="submit" class="btn btn-success" id="confirmer-participant">Confirmer</button>
@@ -263,6 +323,7 @@
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script type="module" src="app.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.22.0/dist/axios.min.js"></script>
 </body>
 
 </html>

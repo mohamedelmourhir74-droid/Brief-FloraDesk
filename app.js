@@ -1,3 +1,4 @@
+let allPlants = []
 async function loadplants() {
     try {
         const response = await fetch("/plants.json")
@@ -6,46 +7,32 @@ async function loadplants() {
 
         }
         const data = await response.json()
-        const plants = data.plants
+        allPlants = data.plants
 
-        createCard(plants)
-        tableauDeBord(plants)
-
-
-        return plants
-
-
+        createCard(allPlants)
+        tableauDeBord(allPlants)
 
     } catch (error) {
         console.error("Erreur lors du chargement de plants.json :", error)
     }
-
 }
 loadplants()
-
-
-
-// const url = "/plants.json"
-
-// async function loadData () {
-//     const response = await axios.get(url)
-//     const data = response.data.plants
-//     console.log(data)
-// }
-
-// loadData()
 
 // ---------------- Tableau de bord & KPIs dynamiques -------------------
 
 function tableauDeBord(data) {
     const reference = document.getElementById("nombre-reference")
-    reference.innerText = data.length
-
+    const arr = []
+    data.filter(ele => {
+        if (!arr.includes(ele.id)) {
+            arr.push(ele.id)
+        }
+    })
+    reference.innerText = arr.length
 
     const unitesEnStock = document.getElementById("nombre-unites")
     const sommeUnites = data.reduce((acc, plant) => acc + plant.quantity, 0)
     unitesEnStock.innerText = sommeUnites
-
 
     const valeurTotal = document.getElementById("valeur-totale")
     const total = data.reduce((acc, plant) => acc + (plant.quantity * plant.price), 0)
@@ -62,6 +49,12 @@ const cardContainer = document.getElementById("card-container")
 function createCard(plants) {
 
     cardContainer.innerHTML = ""
+
+    if (plants == "") {
+        const msg = document.createElement("h3")
+        msg.innerText = "Aucun Plante"
+        cardContainer.appendChild(msg)
+    }
 
     plants.forEach(element => {
         let col = document.createElement("div")
@@ -167,9 +160,7 @@ function createCard(plants) {
         suppBtn.setAttribute("id", `${element.id}`)
         suppBtn.innerText = "Supprimer"
 
-
         cardAction.appendChild(suppBtn)
-
 
 
         card.appendChild(photo)
@@ -181,20 +172,19 @@ function createCard(plants) {
         cardContainer.appendChild(col)
     })
 
-
-
     const modifButtons = document.querySelectorAll(".modifier")
     modifButtons.forEach(btn => {
-        btn.addEventListener("click", remplissageModifForm)
+        btn.addEventListener("click", (e) => {
+            e.preventDefault()
+            remplissageModifForm(e)
+        })
     })
 
     const suppButtons = document.querySelectorAll(".supprimer")
     suppButtons.forEach(btn => {
         btn.addEventListener("click", suppression)
     })
-
 }
-
 
 // ---------------- L'ajout --------------------
 
@@ -202,17 +192,57 @@ const formAjouter = document.forms["formDAjout"]
 
 formAjouter.addEventListener("submit", async (event) => {
     event.preventDefault()
-
     let nouveauPlant = recuperationData()
-    let data = await loadplants()
-    data.push(nouveauPlant)
-    cardContainer.innerHTML = ""
-    createCard(data)
+    console.log(nouveauPlant);
+    
+    allPlants.push(nouveauPlant)
+    createCard(allPlants)
+    tableauDeBord(allPlants)
 
 })
 
 function recuperationData() {
-    let compteurId = 121;
+    let compteurId = Date.now();
+
+    const regexNom = /^(?:.*[a-zA-ZÀ-ÿ]){5,}.*$/
+    const prixmodif = /^\d+$/
+    const regexPrice = /^\d+$/
+
+    if (!regexNom.test(formAjouter.nom.value)) {
+        document.getElementById("err-nom").textContent = "Nom invalide (Au moins 5 lettres)"
+        return
+    }
+
+    if (!regexNom.test(formAjouter.scname.value)) {
+        document.getElementById("err-scname").textContent = "Nom scientifique invalide (Au moins 5 lettres)"
+        return
+    }
+
+    if (!regexNom.test(formAjouter.categorie.value)) {
+        document.getElementById("err-categorie").textContent = "Catégorie invalide (Au moins 5 lettres)"
+        return
+    }
+
+    if (!regexNom.test(formAjouter.exposition.value)) {
+        document.getElementById("err-exposition").textContent = "Exposition invalide (Au moins 5 lettres)"
+        return
+    }
+
+    if (!regexNom.test(formAjouter.watering.value)) {
+        document.getElementById("err-watering").textContent = "Type d'arrosage invalide (Au moins 5 lettres)"
+        return
+    }
+
+    if (!prixmodif.test(formAjouter.quantite.value)) {
+        document.getElementById("err-quantite").textContent = "Quantité invalide (Nombre positif)"
+        return
+    }
+
+    if (!regexPrice.test(formAjouter.prixunitaire.value)) {
+        document.getElementById("err-prix").textContent = "Prix invalide (Nombre positif)"
+        return
+    }
+
     const plant = {
         id: compteurId,
         name: formAjouter.nom.value,
@@ -220,11 +250,10 @@ function recuperationData() {
         category: formAjouter.categorie.value,
         exposition: formAjouter.exposition.value,
         watering: formAjouter.watering.value,
-        quantity: formAjouter.quantite.value,
-        price: formAjouter.prixunitaire.value,
+        quantity: Number(formAjouter.quantite.value),
+        price: Number(formAjouter.prixunitaire.value),
         image: "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
     }
-    compteurId++
     formAjouter.reset()
     return plant
 }
@@ -233,28 +262,42 @@ function recuperationData() {
 
 const modifForm = document.forms["modificationform"]
 
-
-async function remplissageModifForm(e) {
-    e.preventDefault()
-    let data = await loadplants()
-
-    const plantAModifier = data.find(ele => ele.id == e.target.id)
-
+function remplissageModifForm(e) {
+    const plantAModifier = allPlants.find(ele => ele.id == e.target.id)
 
     modifForm.categorie.value = plantAModifier.category;
     modifForm.quantite.value = plantAModifier.quantity;
     modifForm.prixunitaire.value = plantAModifier.price;
 
-
     modifForm.addEventListener("submit", event => {
         event.preventDefault()
+
+        const regexCategorie = /^(?:.*[a-zA-ZÀ-ÿ]){5,}.*$/
+        const prixmodif = /^\d+$/
+        const regexPrice = /^\d+$/
+
+        if (!regexCategorie.test(modifForm.categorie.value)) {
+            document.getElementById("err-categoriemodif").textContent = "Catégorie invalide (Au moins 5 lettres)"
+            return
+        }
+
+        if (!prixmodif.test(modifForm.quantite.value)) {
+            document.getElementById("err-quantitemodif").textContent = "Quantité invalide (Nombre positif)"
+            return
+        }
+
+        if (!regexPrice.test(modifForm.prixunitaire.value)) {
+            document.getElementById("err-prixmodif").textContent = "Prix invalide (Nombre positif)"
+            return
+        }
 
         plantAModifier.category = modifForm.categorie.value
         plantAModifier.quantity = modifForm.quantite.value
         plantAModifier.price = modifForm.prixunitaire.value
-        createCard(data)
-        modifForm.reset()
 
+        createCard(allPlants)
+        tableauDeBord(allPlants)
+        modifForm.reset()
     })
 }
 
@@ -262,8 +305,7 @@ async function remplissageModifForm(e) {
 
 //----------------- suppression ---------------------------
 
-async function suppression(e) {
-    const data = await loadplants()
+function suppression(e) {
     Swal.fire({
         title: "Are you sure?",
         text: "You won't be able to revert this!",
@@ -274,18 +316,15 @@ async function suppression(e) {
         confirmButtonText: "Yes, delete it!"
     }).then((result) => {
         if (result.isConfirmed) {
-            const plantASupprimer = data.findIndex(ele => ele.id == e.target.id)
-            data.splice(plantASupprimer, 1)
-            createCard(data)
+            const plantASupprimer = allPlants.findIndex(ele => ele.id == e.target.id)
+            allPlants.splice(plantASupprimer, 1)
+            createCard(allPlants)
+            tableauDeBord(allPlants)
         }
-    });
-
-
+    })
 }
 
-
 //--------------------- recherche & filtrage & tri -------------------------------
-
 
 // Recherche
 const searche = document.getElementById("recherchePlantes")
@@ -294,14 +333,16 @@ searche.addEventListener("keyup", () => {
     rechercher()
 })
 
-
-async function rechercher() {
+function rechercher() {
     cardContainer.innerText = ""
-    const data = await loadplants()
-    const resultSearche = data.filter(ele => ele.scientificName.toLowerCase().includes(searche.value.toLowerCase()))
+    const resultSearche = allPlants.filter(ele => ele.scientificName.toLowerCase().includes(searche.value.toLowerCase()))
     createCard(resultSearche)
+    if (resultSearche == "") {
+        const msg = document.createElement("h3")
+        msg.innerText = "Aucun résultat"
+        cardContainer.appendChild(msg)
+    }
 }
-
 
 // filtrage par catégorie
 const selectCategorie = document.getElementById("categorieSelect")
@@ -310,18 +351,15 @@ selectCategorie.addEventListener("change", () => {
     filtrer()
 })
 
-async function filtrer() {
+function filtrer() {
     cardContainer.innerText = ""
-    const data = await loadplants()
-    const resultFilter = data.filter(ele => ele.category == selectCategorie.value)
+    const resultFilter = allPlants.filter(ele => ele.category == selectCategorie.value)
 
     if (selectCategorie.value == "Tous les catégories") {
-        createCard(plants)
+        createCard(allPlants)
     } else {
         createCard(resultFilter)
     }
-
-
 }
 
 // Tri
@@ -331,37 +369,76 @@ typeSelect.addEventListener("change", () => {
     trier()
 })
 
-async function trier() {
+function trier() {
     cardContainer.innerText = ""
-    const data = await loadplants()
 
     if (typeSelect.value == "Séléctionner type de Tri") {
-        createCard(plants)
+        createCard(allPlants)
     }
 
     if (typeSelect.value == "A-Z") {
-        const triAZ = data.sort((a, b) => a.name.localeCompare(b.name))
+        const triAZ = allPlants.sort((a, b) => a.name.localeCompare(b.name))
         createCard(triAZ)
     }
 
     if (typeSelect.value == "Z-A") {
-        const triZA = data.sort((a, b) => b.name.localeCompare(a.name))
+        const triZA = allPlants.sort((a, b) => b.name.localeCompare(a.name))
         createCard(triZA)
     }
 
     if (typeSelect.value == "prixcroissant") {
-        const prixCroissant = data.sort((a, b) => a.price - b.price)
+        const prixCroissant = allPlants.sort((a, b) => a.price - b.price)
         createCard(prixCroissant)
     }
-    
+
     if (typeSelect.value == "prixdécroissant") {
-        const prixDecroissant = data.sort((a, b) => b.price - a.price)
+        const prixDecroissant = allPlants.sort((a, b) => b.price - a.price)
         createCard(prixDecroissant)
     }
-    
+
     if (typeSelect.value == "quantité") {
-        const quantité = data.sort((a, b) => a.quantity - b.quantity)
+        const quantité = allPlants.sort((a, b) => a.quantity - b.quantity)
         createCard(quantité)
     }
+}
+//############################## Widget Météo #############################################
 
+const ville = document.getElementById("ville")
+const temperature = document.getElementById("temperature")
+const precipitation = document.getElementById("precipitation")
+const wind = document.getElementById("wind")
+const message = document.getElementById("message")
+
+const rechercheMeteo = document.getElementById("btnMeteo")
+const meteoVille = document.getElementById("rechercheMeteo")
+
+rechercheMeteo.addEventListener("click", () => {
+    const city = meteoVille.value
+    meteo(city)
+})
+
+
+async function meteo(city) {
+    const response = await axios.get(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=10&language=en&format=json`
+    )
+    const result = response.data.results
+
+    if (result == undefined) {
+        message.innerText = "Ville introuvable"
+    }
+
+
+
+    const response2 = await axios.get(
+        `https://api.open-meteo.com/v1/forecast?latitude=${result[0].latitude}&longitude=${result[0].longitude}&current=temperature_2m,precipitation,wind_speed_10m,weather_code`
+    );
+    const result2 = response2.data
+    console.log(result2.current.weather_code);
+
+
+    ville.innerText = `Ville : ${result[0].name}`
+    temperature.innerText = `Température : ${result2.current.temperature_2m} ${result2.current_units.temperature_2m}`
+    precipitation.innerText = `Précipitations : ${result2.current.precipitation} ${result2.current_units.precipitation}`
+    wind.innerText = `Vitesse du vent : ${result2.current.wind_speed_10m} ${result2.current_units.wind_speed_10m}`
 }
