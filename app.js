@@ -419,8 +419,6 @@ rechercheMeteo.addEventListener("click", async () => {
     meteo(donn[0].latitude, donn[0].longitude, donn[0].name)
     const code = await meteo(donn[0].latitude, donn[0].longitude, donn[0].name)
     conseils(code)
-    console.log(code);
-
 })
 
 
