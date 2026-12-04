@@ -9,7 +9,7 @@ async function loadplants() {
         const data = await response.json()
         allPlants = data.plants
 
-        createCard(allPlants)
+        affichage(allPlants)
         tableauDeBord(allPlants)
 
     } catch (error) {
@@ -46,7 +46,7 @@ function tableauDeBord(data) {
 
 const cardContainer = document.getElementById("card-container")
 
-function createCard(plants) {
+function affichage(plants) {
 
     cardContainer.innerHTML = ""
 
@@ -174,10 +174,7 @@ function createCard(plants) {
 
     const modifButtons = document.querySelectorAll(".modifier")
     modifButtons.forEach(btn => {
-        btn.addEventListener("click", (e) => {
-            e.preventDefault()
-            remplissageModifForm(e)
-        })
+        btn.addEventListener("click", modification)
     })
 
     const suppButtons = document.querySelectorAll(".supprimer")
@@ -190,14 +187,14 @@ function createCard(plants) {
 
 const formAjouter = document.forms["formDAjout"]
 
-formAjouter.addEventListener("submit", async (event) => {
+formAjouter.addEventListener("submit", event => {
     event.preventDefault()
     let nouveauPlant = recuperationData()
-    console.log(nouveauPlant);
-    
-    allPlants.push(nouveauPlant)
-    createCard(allPlants)
-    tableauDeBord(allPlants)
+    if (nouveauPlant != undefined) {
+        allPlants.push(nouveauPlant)
+        affichage(allPlants)
+        tableauDeBord(allPlants)
+    }
 
 })
 
@@ -262,9 +259,10 @@ function recuperationData() {
 
 const modifForm = document.forms["modificationform"]
 
-function remplissageModifForm(e) {
+function modification(e) {
     const plantAModifier = allPlants.find(ele => ele.id == e.target.id)
-
+    
+    modifForm.plantId.value = plantAModifier.id
     modifForm.categorie.value = plantAModifier.category;
     modifForm.quantite.value = plantAModifier.quantity;
     modifForm.prixunitaire.value = plantAModifier.price;
@@ -291,11 +289,13 @@ function remplissageModifForm(e) {
             return
         }
 
-        plantAModifier.category = modifForm.categorie.value
-        plantAModifier.quantity = modifForm.quantite.value
-        plantAModifier.price = modifForm.prixunitaire.value
+        const plantModifier = allPlants.find(ele => ele.id == modifForm.plantId.value)
 
-        createCard(allPlants)
+        plantModifier.category = modifForm.categorie.value
+        plantModifier.quantity = modifForm.quantite.value
+        plantModifier.price = modifForm.prixunitaire.value        
+
+        affichage(allPlants)
         tableauDeBord(allPlants)
         modifForm.reset()
     })
@@ -318,7 +318,7 @@ function suppression(e) {
         if (result.isConfirmed) {
             const plantASupprimer = allPlants.findIndex(ele => ele.id == e.target.id)
             allPlants.splice(plantASupprimer, 1)
-            createCard(allPlants)
+            affichage(allPlants)
             tableauDeBord(allPlants)
         }
     })
@@ -336,7 +336,7 @@ searche.addEventListener("keyup", () => {
 function rechercher() {
     cardContainer.innerText = ""
     const resultSearche = allPlants.filter(ele => ele.scientificName.toLowerCase().includes(searche.value.toLowerCase()))
-    createCard(resultSearche)
+    affichage(resultSearche)
     if (resultSearche == "") {
         const msg = document.createElement("h3")
         msg.innerText = "Aucun résultat"
@@ -356,9 +356,9 @@ function filtrer() {
     const resultFilter = allPlants.filter(ele => ele.category == selectCategorie.value)
 
     if (selectCategorie.value == "Tous les catégories") {
-        createCard(allPlants)
+        affichage(allPlants)
     } else {
-        createCard(resultFilter)
+        affichage(resultFilter)
     }
 }
 
@@ -373,32 +373,32 @@ function trier() {
     cardContainer.innerText = ""
 
     if (typeSelect.value == "Séléctionner type de Tri") {
-        createCard(allPlants)
+        affichage(allPlants)
     }
 
     if (typeSelect.value == "A-Z") {
         const triAZ = allPlants.sort((a, b) => a.name.localeCompare(b.name))
-        createCard(triAZ)
+        affichage(triAZ)
     }
 
     if (typeSelect.value == "Z-A") {
         const triZA = allPlants.sort((a, b) => b.name.localeCompare(a.name))
-        createCard(triZA)
+        affichage(triZA)
     }
 
     if (typeSelect.value == "prixcroissant") {
         const prixCroissant = allPlants.sort((a, b) => a.price - b.price)
-        createCard(prixCroissant)
+        affichage(prixCroissant)
     }
 
     if (typeSelect.value == "prixdécroissant") {
         const prixDecroissant = allPlants.sort((a, b) => b.price - a.price)
-        createCard(prixDecroissant)
+        affichage(prixDecroissant)
     }
 
     if (typeSelect.value == "quantité") {
         const quantité = allPlants.sort((a, b) => a.quantity - b.quantity)
-        createCard(quantité)
+        affichage(quantité)
     }
 }
 //############################## Widget Météo #############################################
@@ -412,33 +412,78 @@ const message = document.getElementById("message")
 const rechercheMeteo = document.getElementById("btnMeteo")
 const meteoVille = document.getElementById("rechercheMeteo")
 
-rechercheMeteo.addEventListener("click", () => {
+rechercheMeteo.addEventListener("click", async () => {
     const city = meteoVille.value
-    meteo(city)
+    meteoF(city)
+    const donn = await meteoF(city)
+    meteo(donn[0].latitude, donn[0].longitude, donn[0].name)
+    const code = await meteo(donn[0].latitude, donn[0].longitude, donn[0].name)
+    conseils(code)
+    console.log(code);
+
 })
 
 
-async function meteo(city) {
-    const response = await axios.get(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=10&language=en&format=json`
-    )
-    const result = response.data.results
 
-    if (result == undefined) {
-        message.innerText = "Ville introuvable"
+
+async function meteoF(city) {
+    try {
+        const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=10&language=en&format=json`)
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`)
+
+        }
+
+        const result = await response.json()
+        const data = await result.results
+
+
+        if (data == undefined) {
+            message.innerText = "Ville introuvable"
+        }
+        return data
+
+    } catch (error) {
+        console.error("Erreur lors du chargement de plants.json :", error)
     }
 
+}
+
+async function meteo(lat, long, name) {
+    try {
+        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${long}&current=temperature_2m,precipitation,wind_speed_10m,weather_code`)
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`)
+
+        }
+        const result = await response.json()
 
 
-    const response2 = await axios.get(
-        `https://api.open-meteo.com/v1/forecast?latitude=${result[0].latitude}&longitude=${result[0].longitude}&current=temperature_2m,precipitation,wind_speed_10m,weather_code`
-    );
-    const result2 = response2.data
-    console.log(result2.current.weather_code);
+        ville.innerText = `Ville : ${name}`
+        temperature.innerText = `Température : ${result.current.temperature_2m} ${result.current_units.temperature_2m}`
+        precipitation.innerText = `Précipitations : ${result.current.precipitation} ${result.current_units.precipitation}`
+        wind.innerText = `Vitesse du vent : ${result.current.wind_speed_10m} ${result.current_units.wind_speed_10m}`
+
+        return result.current.weather_code
+
+    } catch (error) {
+        console.error("Erreur lors du chargement de plants.json :", error)
+    }
+}
+
+async function conseils(code) {
+    try {
+        const response = await fetch("/conseils.json")
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`)
+
+        }
+        const result = await response.json()
+        
+        message.innerText = result[code]
 
 
-    ville.innerText = `Ville : ${result[0].name}`
-    temperature.innerText = `Température : ${result2.current.temperature_2m} ${result2.current_units.temperature_2m}`
-    precipitation.innerText = `Précipitations : ${result2.current.precipitation} ${result2.current_units.precipitation}`
-    wind.innerText = `Vitesse du vent : ${result2.current.wind_speed_10m} ${result2.current_units.wind_speed_10m}`
+    } catch (error) {
+        console.error("Erreur lors du chargement de plants.json :", error)
+    }
 }
