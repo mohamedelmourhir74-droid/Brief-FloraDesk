@@ -7,42 +7,37 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <title>Document</title>
+    <style>
+        @media (min-width: 768px) {
+            .ms-md-200 {
+                margin-left: 200px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="d-flex flex-column flex-lg-row">
+    <div class="d-flex flex-column">
 
-        <div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark vh-100 position-fixed start-0 top-0 overflow-y-auto"
+        <div class="d-none d-md-flex flex-column p-3 position-fixed start-0 top-0 vh-100"
             style="width: 200px;background: #F7F6F0;">
-            <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
-                <img src="assets/image de marque.jfif" alt="logo"
-                    style="height: 150px; width: 150px; object-fit: contain;">
+            <img src="assets/image de marque.jfif" alt="logo" style="height: 150px; width: 150px; object-fit: contain;">
 
-            </a>
             <hr>
-            <ul class="nav nav-pills flex-column mb-auto">
+            <ul class="nav nav-pills flex-column">
                 <li class="nav-item">
                     <a href="#" class="nav-link text-dark" aria-current="page">
-                        <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
-                            <use xlink:href="#home"></use>
-                        </svg>
                         Home
                     </a>
                 </li>
-                <li>
+                <li class="nav-item">
                     <a href="#" class="nav-link active">
-                        <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
-                            <use xlink:href="#speedometer2"></use>
-                        </svg>
                         Dashboard
                     </a>
                 </li>
-                <li>
+                <li class="nav-item">
                     <a href="#" class="nav-link text-dark">
-                        <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
-                            <use xlink:href="#table"></use>
-                        </svg>
                         Orders
                     </a>
                 </li>
@@ -51,7 +46,7 @@
 
         </div>
 
-        <main class="flex-grow-1 p-3 p-md-4" style="margin-left: 200px;">
+        <main class="flex-grow-1 p-3 p-md-4 ms-md-200">
 
             <div>
 
@@ -63,8 +58,8 @@
 
                 <div id="dashboard">
 
-                    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 g-md-4">
-                        <div class="col-4">
+                    <div class="row">
+                        <div class="col-12 col-md-4">
                             <div class="card text-bg-light mb-3" style="max-width: 18rem;">
                                 <div class="card-body">
                                     <h5 class="card-title">Références</h5>
@@ -73,7 +68,7 @@
                             </div>
                         </div>
 
-                        <div class="col-4">
+                        <div class="col-12 col-md-4">
                             <div class="card text-bg-light mb-3" style="max-width: 18rem;">
                                 <div class="card-body">
                                     <h5 class="card-title">Les unités en stock</h5>
@@ -82,7 +77,7 @@
                             </div>
                         </div>
 
-                        <div class="col-4">
+                        <div class="col-12 col-md-4">
                             <div class="card text-bg-light mb-3" style="max-width: 18rem;">
                                 <div class="card-body">
                                     <h5 class="card-title">Valeur totale</h5>
@@ -91,29 +86,18 @@
                             </div>
                         </div>
 
-                        <!-- <div class="col">
-                            <div class="card text-bg-light mb-3" style="max-width: 18rem;">
-                                <div class="card-body bg-success">
-                                    <h5 class="card-title">Météo</h5>
-                                    <div class="d-flex">
-                                        <input type="text" placeholder="Ville" id="recherchePlantes">
-                                        <a class="btn btn-primary" type="button">R</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> -->
-
                     </div>
 
 
 
-                    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 g-md-4 p-0 m-0 border rounded" style="background-color: #13795b;">
+                    <div class="row border rounded" style="background-color: #13795b;">
                         <div class="col-12">
                             <h2 class="card-title">Météo</h2>
                             <div class="card mb-3">
                                 <div class="card-body">
                                     <div class="d-flex">
-                                        <input class="w-100 border rounded" type="text" placeholder="Ville" id="rechercheMeteo">
+                                        <input class="w-100 border rounded" type="text" placeholder="Ville"
+                                            id="rechercheMeteo">
                                         <a class="btn btn-primary" type="button" id="btnMeteo">Rechercher</a>
                                     </div>
                                 </div>
@@ -139,11 +123,11 @@
             <hr>
 
 
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-2 g-md-4">
+            <div class="row">
                 <div class="col">
-                    <label for="departmentSelect" class="form-label fw-semibold text-secondary">Catégorie du
+                    <label for="departmentSelect" class="form-label text-secondary">Catégorie du
                         Plante</label>
-                    <select class="form-select py-2" id="categorieSelect">
+                    <select class="form-select" id="categorieSelect">
                         <option selected>Tous les catégories</option>
                         <option value="Aromatique">Aromatique</option>
                         <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -154,9 +138,9 @@
                 </div>
 
                 <div class="col">
-                    <label for="departmentSelect" class="form-label fw-semibold text-secondary">Trier les
+                    <label for="departmentSelect" class="form-label text-secondary">Trier les
                         Plantes</label>
-                    <select class="form-select py-2" id="typeSelect">
+                    <select class="form-select" id="typeSelect">
                         <option selected>Séléctionner type de Tri</option>
                         <option value="A-Z">Par nom (A-Z)</option>
                         <option value="Z-A">Par nom (Z-A)</option>
@@ -167,7 +151,7 @@
                 </div>
 
                 <div class="col">
-                    <label for="searchPlantes" class="form-label fw-semibold text-secondary">Rechercher une
+                    <label for="searchPlantes" class="form-label text-secondary">Rechercher une
                         Plante</label>
 
                     <div class="d-flex">

@@ -261,7 +261,7 @@ const modifForm = document.forms["modificationform"]
 
 function modification(e) {
     const plantAModifier = allPlants.find(ele => ele.id == e.target.id)
-    
+
     modifForm.plantId.value = plantAModifier.id
     modifForm.categorie.value = plantAModifier.category;
     modifForm.quantite.value = plantAModifier.quantity;
@@ -293,7 +293,7 @@ function modification(e) {
 
         plantModifier.category = modifForm.categorie.value
         plantModifier.quantity = modifForm.quantite.value
-        plantModifier.price = modifForm.prixunitaire.value        
+        plantModifier.price = modifForm.prixunitaire.value
 
         affichage(allPlants)
         tableauDeBord(allPlants)
@@ -477,7 +477,7 @@ async function conseils(code) {
 
         }
         const result = await response.json()
-        
+
         message.innerText = result[code]
 
 
